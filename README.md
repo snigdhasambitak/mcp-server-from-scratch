@@ -4,6 +4,18 @@ A first MCP server on the current MCP spec (2026-07-28). It lets an AI assistant
 
 Walkthrough: [MCP Crash Course: What It Is, How It Differs From an API, and Your First Server](https://snigdhasambit.com/blog/mcp-server-from-scratch/)
 
+## What the server does
+
+Your team keeps runbooks: short notes on what to do when an alert fires. This server lets any MCP client, such as Claude Code, find and read them itself, so you stop pasting them into the chat.
+
+| Offers | Name | What it does |
+| --- | --- | --- |
+| Tool, chosen by the model | `search_runbooks(query)` | Returns the `runbook://` address of every runbook that mentions all words of the query |
+| Resource, chosen by the app or user | `runbook://{name}` | Returns the full Markdown of one runbook |
+| Prompt, chosen by the user | `triage(alert)` | Asks the assistant to find the runbook for an alert and give the first step |
+
+Example: you ask "CertificateExpiresSoon is firing, what do I do first?". The assistant calls `search_runbooks`, gets `runbook://certificate-expiry`, reads it and answers with step 1: `kubectl get certificate -A`.
+
 ## What is in it
 
 | Path | What it is |
