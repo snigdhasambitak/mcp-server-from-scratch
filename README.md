@@ -8,7 +8,8 @@ Walkthrough: [Build Your First MCP Server on the 2026 Spec](https://snigdhasambi
 
 | Path | What it is |
 | --- | --- |
-| `server.py` | The server: `search_runbooks` tool, `runbook://{name}` resource, `triage` prompt |
+| `basic.py` | The first version: one tool, 15 lines |
+| `server.py` | The improved server: `search_runbooks` tool, `runbook://{name}` resource, `triage` prompt |
 | `runbooks/` | Three example runbooks in Markdown |
 | `tests/test_server.py` | Tests with the SDK's in-process client, including the negotiated protocol version |
 
