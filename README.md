@@ -2,7 +2,7 @@
 
 A first MCP server on the current MCP spec (2026-07-28). It lets an AI assistant search and read on-call runbooks: one tool, one resource and one prompt, in about 40 lines of Python.
 
-Walkthrough: [Build Your First MCP Server on the 2026 Spec](https://snigdhasambit.com/blog/mcp-server-from-scratch/)
+Walkthrough: [MCP Crash Course: What It Is, How It Differs From an API, and Your First Server](https://snigdhasambit.com/blog/mcp-server-from-scratch/)
 
 ## What is in it
 
