@@ -1,5 +1,7 @@
 # TLS certificate about to expire
 
+Last updated: 2026-12-07
+
 Alert: `CertificateExpiresSoon`, less than 14 days left.
 
 1. Find the certificate: `kubectl get certificate -A`.
