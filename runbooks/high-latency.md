@@ -1,5 +1,7 @@
 # High API latency
 
+Last updated: 2026-12-07
+
 Alert: `ApiLatencyP99High`, p99 above 800 ms for 5 minutes.
 
 1. Check whether one endpoint or all of them are slow on the latency dashboard.

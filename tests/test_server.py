@@ -1,7 +1,9 @@
+import re
+
 import pytest
 from mcp import Client
 
-from server import mcp
+from server import RUNBOOKS, mcp
 
 pytestmark = pytest.mark.anyio
 
@@ -32,6 +34,13 @@ async def test_reads_a_runbook():
     async with Client(mcp) as client:
         result = await client.read_resource("runbook://disk-full")
         assert result.contents[0].text.startswith("# Disk full on a node")
+
+
+@pytest.mark.parametrize("name", sorted(p.stem for p in RUNBOOKS.glob("*.md")))
+async def test_runbook_shows_when_it_was_last_updated(name):
+    async with Client(mcp) as client:
+        result = await client.read_resource(f"runbook://{name}")
+        assert re.search(r"^Last updated: \d{4}-\d{2}-\d{2}$", result.contents[0].text, re.M)
 
 
 async def test_unknown_runbook_is_an_error():

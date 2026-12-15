@@ -7,7 +7,10 @@ from mcp.types import ToolAnnotations
 
 RUNBOOKS = Path(__file__).parent / "runbooks"
 
-mcp = MCPServer("runbooks", version="0.1.0", instructions="Search and read the team's on-call runbooks.")
+mcp = MCPServer("runbooks", version="0.1.0", instructions=(
+    "Search and read the team's on-call runbooks. Each runbook shows when it was last updated. "
+    "If that is more than a year ago, warn the user before giving its steps."
+))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True))

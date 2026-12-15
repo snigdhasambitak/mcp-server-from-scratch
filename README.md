@@ -16,6 +16,8 @@ Your team keeps runbooks: short notes on what to do when an alert fires. This se
 
 Example: you ask "CertificateExpiresSoon is firing, what do I do first?". The assistant calls `search_runbooks`, gets `runbook://certificate-expiry`, reads it and answers with step 1: `kubectl get certificate -A`.
 
+Every runbook has a `Last updated` line, and the server tells the assistant to warn you when that date is more than a year old.
+
 ## What is in it
 
 | Path | What it is |
@@ -30,7 +32,7 @@ Example: you ask "CertificateExpiresSoon is firing, what do I do first?". The as
 You need [uv](https://docs.astral.sh/uv/). It installs Python 3.13 and the `mcp` 2.3.0 SDK for you.
 
 ```sh
-uv run pytest -q            # 6 passed
+uv run pytest -q            # 9 passed
 uv run server.py            # stdio, for Claude Code and other local clients
 uv run server.py --http     # Streamable HTTP on http://127.0.0.1:8765/mcp
 ```

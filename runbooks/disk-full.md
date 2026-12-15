@@ -1,5 +1,7 @@
 # Disk full on a node
 
+Last updated: 2026-12-07
+
 Alert: `NodeDiskUsageHigh` above 90 percent for 10 minutes.
 
 1. Find the largest directories: `du -xh / --max-depth=2 | sort -h | tail -20`.
